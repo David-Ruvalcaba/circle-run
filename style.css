@@ -5,7 +5,7 @@ body {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: 25% 75%;
+  grid-template-rows: minmax(76px, 25%) minmax(0, 1fr);
   background: white;
   color: black;
   font: bold 16px/1.35 system-ui, sans-serif;
@@ -13,7 +13,7 @@ body {
 
 header {
   display: grid;
-  grid-template-columns: minmax(64px, 1fr) minmax(0, 4fr) minmax(64px, 1fr);
+  grid-template-columns: minmax(176px, 1fr) minmax(0, 4fr) minmax(0, 1fr);
   align-items: start;
   padding: min(2vh, 16px) 12px 0;
   overflow: auto;
@@ -22,7 +22,14 @@ header {
 dl, dd, p { margin: 0; }
 dt { font-size: 0.75rem; }
 dd { font-size: clamp(1rem, 3.5vh, 1.75rem); line-height: 1.1; }
-dd + dt { margin-top: 0.35rem; }
+header dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(48px, auto));
+  justify-self: start;
+  gap: 2px 12px;
+}
+#retry-stat { grid-area: 2 / 2; }
+#dash-stat { grid-area: 1 / 3; }
 
 #instructions {
   color: #656565;
@@ -33,6 +40,14 @@ dd + dt { margin-top: 0.35rem; }
 main { position: relative; border-top: 2px solid black; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #dash { min-height: 1.1em; letter-spacing: 0.2em; }
+#score-stat { position: relative; }
+#score-loss {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  pointer-events: none;
+  color: #c00;
+}
 #pause {
   position: absolute;
   inset: 0;
@@ -53,7 +68,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   --pad-key: clamp(36px, 13dvh, 52px);
   --pad-width: calc(3 * var(--pad-key) + 20px);
   --dash-width: 72px;
-  grid-template-rows: 56px minmax(0, 1fr);
+  grid-template-rows: 78px minmax(0, 1fr);
 }
 
 .mobile-game header {
@@ -62,16 +77,6 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   padding: 0 8px;
 }
 
-.mobile-game dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(54px, 1fr));
-  grid-template-rows: auto auto;
-  grid-auto-flow: column;
-  justify-self: start;
-  column-gap: 12px;
-}
-
-.mobile-game dd + dt { margin-top: 0; }
 .mobile-game #instructions { display: none; }
 .mobile-game .mobile-only:not([hidden]) { display: block; }
 .mobile-game button {

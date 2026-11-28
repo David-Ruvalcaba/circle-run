@@ -5,17 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circle Run</title>
   <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <script type="module" src="game.js"></script>
 </head>
 <body>
   <header>
     <dl aria-live="polite">
-      <dt>SCORE</dt><dd id="score">0</dd>
-      <dt>LEVEL</dt><dd id="level">1</dd>
-      <dt>DASH</dt><dd id="dash" aria-label="0 dashes available"></dd>
+      <div id="score-stat">
+        <dt>SCORE</dt>
+        <dd><span id="score">0</span><span id="score-loss" role="status"></span></dd>
+      </div>
+      <div><dt>LEVEL</dt><dd id="level">1</dd></div>
+      <div id="retry-stat"><dt>RETRIES</dt><dd id="retries">0</dd></div>
+      <div id="dash-stat"><dt>DASH</dt><dd id="dash" aria-label="0 dashes available"></dd></div>
     </dl>
     <p id="instructions">Use the arrow keys to move. Hold two to go diagonally.<br>
-      Reach the GOAL for 1 point. Dodge obstacles and square shots.<br>
+      Earn 1 point for reaching the GOAL or destroying an obstacle. Dodge square shots.<br>
       From level 5, hold a direction and press D to dash through obstacles. Two dashes per attempt.<br>
       Press P to pause or resume.</p>
     <button id="menu" class="mobile-only" type="button" hidden aria-label="Pause and show instructions"
@@ -41,7 +45,7 @@
       <h2 id="pause-title">PAUSED</h2>
       <div id="mobile-instructions" class="mobile-only" hidden>
         <p>Hold an arrow to move. Use the corner arrows to move diagonally.</p>
-        <p>Reach the GOAL for 1 point. Dodge obstacles and square shots.</p>
+        <p>Earn 1 point for reaching the GOAL or destroying an obstacle. Dodge square shots.</p>
         <p>From level 5, hold an arrow and tap Dash to destroy obstacles in your path. You get two dashes per attempt.</p>
         <button type="button" id="resume">Resume</button>
         <button type="button" id="reset-game">Reset Game</button>
