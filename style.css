@@ -65,18 +65,30 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .mobile-only, #rotate-prompt { display: none; }
 
 .mobile-game {
-  --pad-key: clamp(36px, 13dvh, 52px);
-  --pad-width: calc(3 * var(--pad-key) + 20px);
+  --pad-width: max(20%, 156px);
+  --mobile-hud-height: 64px;
+  --control-inset: 6px;
   --dash-width: 72px;
-  grid-template-rows: 78px minmax(0, 1fr);
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .mobile-game header {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  padding: 0 8px;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--pad-width);
+  height: var(--mobile-hud-height);
+  padding: 4px var(--control-inset) 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
+.mobile-game header dl {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 4px;
+}
+.mobile-game dt { font-size: 0.625rem; }
+.mobile-game dd { font-size: 0.875rem; }
 .mobile-game #instructions { display: none; }
 .mobile-game .mobile-only:not([hidden]) { display: block; }
 .mobile-game button {
@@ -91,10 +103,18 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .mobile-game button:active,
 .mobile-game button[data-held] { background: black; color: white; }
 .mobile-game button:disabled { opacity: 0.4; cursor: default; }
-#menu { width: 44px; height: 44px; font-size: 1.25rem; }
+#menu {
+  position: absolute;
+  top: var(--control-inset);
+  right: var(--control-inset);
+  width: 60px;
+  height: 44px;
+  font-size: 1.25rem;
+}
 
+.mobile-game main { border-top: 0; }
 .mobile-game canvas {
-  left: var(--pad-width);
+  inset: 0 auto 0 var(--pad-width);
   width: max(0px, calc(100% - var(--pad-width) - var(--dash-width)));
   border-inline: 1px solid #aaa;
 }
@@ -102,7 +122,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 #touch-controls { position: absolute; inset: 0; pointer-events: none; }
 #direction-pad, #touch-dash {
   position: absolute;
-  bottom: 8px;
+  bottom: var(--control-inset);
   pointer-events: auto;
   touch-action: none;
   user-select: none;
@@ -110,15 +130,17 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 }
 
 #direction-pad {
-  left: 6px;
+  top: var(--mobile-hud-height);
+  left: var(--control-inset);
+  width: calc(var(--pad-width) - 2 * var(--control-inset));
   display: grid;
-  grid-template-columns: repeat(3, var(--pad-key));
-  grid-auto-rows: var(--pad-key);
-  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 3px;
 }
 
-#direction-pad button { font-size: 1.25rem; padding: 0; }
-#touch-dash { right: 6px; width: 60px; min-height: 48px; }
+#direction-pad button { font-size: clamp(1.5rem, 7dvh, 2.5rem); padding: 0; }
+#touch-dash { right: var(--control-inset); width: 60px; min-height: 56px; }
 .mobile-game #pause { background: rgb(255 255 255 / 96%); padding: 8px; }
 .mobile-game #pause h2 { font-size: 1.25rem; }
 #mobile-instructions { max-width: 34rem; font-size: 0.9rem; }
